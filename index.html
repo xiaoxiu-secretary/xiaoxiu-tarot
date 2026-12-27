@@ -1,12 +1,11 @@
 <!doctype html>
-<!-- 公開版 2026-12-22：荷官扇形開牌選牌、再點翻牌，解讀依使用者問題套入 -->
+<!-- 2026-12-22：四個進階牌陣免費全開（感情7張／事業抉擇6張／年度12張／完整報告9張＋下載），沿用荷官扇形選牌、翻牌與依問題白話解讀 -->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<link rel="icon" type="image/png" href="favicon.png" />
-<link rel="apple-touch-icon" href="favicon.png" />
+<link rel="icon" href="data:," />
 <title>小秀塔羅｜塔羅占卜</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,6 +104,7 @@
   .spread-opt .dot{width:15px;height:24px;border-radius:3px;background:linear-gradient(160deg,var(--indigo),var(--violet));
     border:1.5px solid var(--gold-soft)}
   .spread-opt .dot.cross{transform:rotate(90deg);margin:0 5px}
+  .spread-opt .dot.mini{width:10px;height:16px}
   .spread-opt b{display:block;font-size:1.02rem;color:var(--deep)}
   .spread-opt span{font-size:.82rem;color:var(--muted)}
   .spread-desc{background:#f7f4ff;border:1px dashed #cfc3f2;border-radius:14px;
@@ -143,6 +143,13 @@
   .spread-layout{position:relative;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
   .spread-layout.single .slot{width:min(230px,62vw)}
   .spread-layout.three .slot{width:min(196px,29vw)}
+  .spread-layout.many{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px 14px;max-width:760px;margin:0 auto}
+  .spread-layout.many.layout-6{grid-template-columns:repeat(3,minmax(0,1fr));max-width:660px}
+  .spread-layout.many.layout-9{grid-template-columns:repeat(3,minmax(0,1fr));max-width:660px}
+  .spread-layout.many .slot{width:100%}
+  .spread-layout.many .pos-label{font-size:.76rem;padding:2px 9px;white-space:normal;line-height:1.35}
+  .spread-layout.many .name-label{font-size:.85rem}
   .slot{text-align:center}
   .slot .pos-label{display:inline-block;background:rgba(255,255,255,.14);color:#ffe9a8;
     border:1px solid rgba(246,227,174,.45);font-size:.82rem;font-weight:700;
@@ -227,17 +234,28 @@
   .tag.rev{background:#ffe9e4;color:#c24a38}
   .hidden{display:none !important}
 
-  /* ---------- Premium placeholder ---------- */
+  /* ---------- 進階牌陣（免費開放） ---------- */
   .premium-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .premium-card{position:relative;border:2px dashed #cfc3f2;background:linear-gradient(160deg,#fbfaff,#fdf6ec);
-    border-radius:16px;padding:22px 18px;text-align:center;color:var(--ink);width:100%}
-  .premium-card:hover{border-color:var(--gold)}
-  .premium-card .lock{width:46px;height:46px;margin:0 auto 10px;border-radius:50%;
-    background:linear-gradient(135deg,var(--gold-soft),#f0cd72);display:grid;place-items:center}
+  .premium-card{position:relative;border:2px solid var(--line);background:linear-gradient(160deg,#fbfaff,#fdf6ec);
+    border-radius:16px;padding:22px 18px;text-align:center;color:var(--ink);width:100%;
+    display:flex;flex-direction:column;align-items:center;transition:all .15s}
+  .premium-card:hover{border-color:var(--gold);transform:translateY(-2px);
+    box-shadow:0 10px 24px rgba(67,48,126,.14)}
+  .premium-card .adv-badge{min-width:52px;height:52px;padding:0 8px;margin:0 auto 10px;border-radius:999px;
+    background:linear-gradient(135deg,var(--indigo),var(--violet));color:#ffe9a8;
+    display:grid;place-items:center;font-weight:900;font-size:.92rem;line-height:1.2;
+    box-shadow:0 8px 18px rgba(67,48,126,.3)}
   .premium-card b{display:block;color:var(--deep);font-size:1.05rem;margin-bottom:4px}
-  .premium-card p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
-  .soon{display:inline-block;background:var(--indigo);color:#ffe9a8;font-size:.8rem;font-weight:900;
-    padding:3px 14px;border-radius:999px}
+  .premium-card p{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+  .premium-card .adv-pos{font-size:.78rem;color:#8a7fc0;line-height:1.55;margin:0 0 14px}
+  .adv-cta{display:inline-block;margin-top:auto;background:linear-gradient(135deg,#e9bc45,#c99700);
+    color:#3a2a00;font-size:.86rem;font-weight:900;padding:6px 18px;border-radius:999px}
+  .report-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .report-actions button{border:0;font-weight:900;font-size:.98rem;padding:11px 24px;border-radius:999px}
+  .btn-report-dl{background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;
+    box-shadow:0 8px 20px rgba(67,48,126,.3)}
+  .btn-report-copy{background:#fff;color:var(--deep);border:2px solid var(--line) !important}
+  .safety-note{margin:12px 0 0;color:#8a6d00;font-size:.92rem;font-weight:700}
 
   /* ---------- Modal / toast / footer ---------- */
   .modal-back{position:fixed;inset:0;background:rgba(35,24,74,.62);z-index:60;
@@ -361,7 +379,14 @@
   .tray-slot{width:66px;text-align:center}
   .pick-tray.tray-1 .tray-slot{width:88px}
   .pick-tray.tray-3 .tray-slot{width:76px}
+  .pick-tray.tray-6 .tray-slot{width:72px}
+  .pick-tray.tray-7{max-width:760px}
+  .pick-tray.tray-7 .tray-slot{width:66px}
+  .pick-tray.tray-9{max-width:800px}
+  .pick-tray.tray-9 .tray-slot{width:66px}
   .pick-tray.tray-10 .tray-slot{width:56px}
+  .pick-tray.tray-12{max-width:900px}
+  .pick-tray.tray-12 .tray-slot{width:60px}
   .tray-card{aspect-ratio:200/320;border:1.5px dashed rgba(246,227,174,.55);border-radius:9px;
     display:grid;place-items:center;color:#b9aede;font-size:.78rem;background:rgba(255,255,255,.05);
     overflow:hidden;transition:opacity .25s}
@@ -407,8 +432,17 @@
     .pick-tray{gap:7px}
     .pick-tray.tray-1 .tray-slot{width:76px}
     .pick-tray.tray-3 .tray-slot{width:64px}
+    .pick-tray.tray-6 .tray-slot{width:29%}
+    .pick-tray.tray-7 .tray-slot{width:21.5%}
+    .pick-tray.tray-9 .tray-slot{width:18.5%}
     .pick-tray.tray-10 .tray-slot{width:17.5%}
+    .pick-tray.tray-12 .tray-slot{width:14.6%}
     .tray-label{font-size:.68rem}
+    .spread-layout.many{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 9px}
+    .spread-layout.many.layout-6{grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px}
+    .spread-layout.many.layout-9{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .spread-layout.many .pos-label{font-size:.7rem;padding:2px 6px}
+    .spread-layout.many .name-label{font-size:.78rem}
   }
   @media(max-width:820px){
     .hero-inner{grid-template-columns:1fr;padding:30px 18px 34px}
@@ -437,7 +471,7 @@
     html{scroll-behavior:auto}
   }
 </style>
-</head>
+<link rel="icon" type="image/png" href="favicon.png"></head>
 <body>
 
 <header class="hero">
@@ -451,7 +485,7 @@
       </div>
       <div class="hero-stats">
         <span><b>78</b> 張完整牌組</span>
-        <span><b>4</b> 種免費牌陣</span>
+        <span><b>8</b> 種免費牌陣</span>
         <span><b>正 / 逆位</b> 雙向解讀</span>
       </div>
     </div>
@@ -500,8 +534,8 @@
 
   <section id="premium">
     <div class="sec-head">
-      <h2>進階解讀</h2>
-      <p>更深入的專題牌陣與完整報告，正在籌備中。</p>
+      <h2>進階牌陣 · 全部免費開放</h2>
+      <p>感情、事業抉擇、年度運勢與完整解讀報告，四個進階牌陣都開放了。點任一張卡，就會帶你回到占卜區選好牌陣——一樣扇形攤牌、你點選、荷官小秀拉出、再親手翻牌。</p>
     </div>
     <div class="premium-grid" id="premiumGrid"></div>
   </section>
@@ -1210,7 +1244,19 @@ var POS_ANCHOR = {
   "希望與恐懼":"你期待又害怕的，這張牌一次說清。",
   "最終結果":"看結果，最終結果這張牌說的是照目前軌跡走下去的落點。",
   "今日指引":"先看今天的提醒。",
-  "核心訊息":"這張牌直接點出核心。"
+  "核心訊息":"這張牌直接點出核心。",
+  "你現在的心意":"先看你自己，你現在的心意這張牌說的是你真正在乎的是什麼。",
+  "對方的心意":"再看對方，對方的心意這張牌說的是他目前的態度與感受。",
+  "關係現況":"兩個人之間，關係現況這張牌說的是你們現在實際相處的狀態。",
+  "助力":"你的助力在這裡，這張牌說的是可以靠什麼把關係往前推。",
+  "關係走向":"看走向，關係走向這張牌說的是照現在相處方式走下去的趨勢。",
+  "目前處境":"先看你站在哪裡，目前處境這張牌說的是你現在的真實位置。",
+  "選項一走向":"選項一是你正在考慮的那條路（換、做、接受），這張牌說的是走下去的走向。",
+  "選項二走向":"選項二是維持現況或另一條路，這張牌說的是走下去的走向。",
+  "隱藏代價":"容易被忽略的，隱藏代價這張牌說的是你沒算進去的成本。",
+  "現況核心":"先看核心，現況核心這張牌說的是整件事的中心點。",
+  "源頭":"往回看，源頭這張牌說的是局面為什麼會變成現在這樣。",
+  "近期發展":"看近的，近期發展這張牌說的是接下來一段時間的變化。"
 };
 var POS_IMPLICATION = {
   "過去":"看懂這個源頭，你就不會再用同樣的方式重蹈覆轍。",
@@ -1225,7 +1271,19 @@ var POS_IMPLICATION = {
   "希望與恐懼":"把期待和擔心分開看，心定下來，判斷才會準。",
   "最終結果":"想讓結果更好，就從現在的選擇開始調整，不用等以後。",
   "今日指引":"今天就試著照著做一次，看看事情怎麼回應你。",
-  "核心訊息":"先照著做一小步，再看事情怎麼回應你。"
+  "核心訊息":"先照著做一小步，再看事情怎麼回應你。",
+  "你現在的心意":"先承認自己的感受，後面的判斷才不會被情緒牽著走。",
+  "對方的心意":"這是牌面呈現的態度，還是要看對方實際做了什麼來驗證。",
+  "關係現況":"這是你們現在的溫度，不必美化、也不必放大。",
+  "助力":"這一點多用一點，關係會比硬推來得順。",
+  "關係走向":"這是趨勢不是定局——相處方式改了，走向就會跟著改。",
+  "目前處境":"先看清自己站在哪裡，選項才有得比。",
+  "選項一走向":"把這條路的畫面想具體一點，不要只看好處。",
+  "選項二走向":"維持現況也是一種選擇，重點是你要清楚代價。",
+  "隱藏代價":"把這個成本算進去再決定，才不會事後後悔。",
+  "現況核心":"其他都是枝節，這一點處理好，整件事會跟著鬆動。",
+  "源頭":"看懂源頭，才不會在同一個地方反覆卡住。",
+  "近期發展":"先為這段變化做準備，不要等它來了才反應。"
 };
 var INTENT_IMPLICATION = {
   choice:"所以做決定前，先確認你想要的是這個選擇本身，還是只是想逃開現在的不舒服——兩者的答案不一樣。",
@@ -1258,10 +1316,23 @@ var POS_STEP = {
   "希望與恐懼":"把期待和擔心各寫一欄，分開看。",
   "最終結果":"從現在的選擇開始，為想要的結果鋪路。",
   "今日指引":"今天先做一小步，晚上回頭看看感覺。",
-  "核心訊息":"今天先做一小步，再看事情怎麼回應你。"
+  "核心訊息":"今天先做一小步，再看事情怎麼回應你。",
+  "你現在的心意":"把你的感受寫下來，先分清是想要、害怕，還是習慣。",
+  "對方的心意":"不要用猜的，用一次平靜的溝通或觀察行動來驗證。",
+  "關係現況":"先做一件能讓相處變舒服的小事，不要一次談全部。",
+  "助力":"這週就用這個助力做一次實際的靠近或溝通。",
+  "關係走向":"想讓走向變好，從下一次相處的態度開始調整。",
+  "目前處境":"把現況的資源、期限和底線列出來，再談選擇。",
+  "選項一走向":"先做可逆的小測試：先談條件、先試一週，再決定要不要全押。",
+  "選項二走向":"如果選這條，先想好怎麼把現況過得更好，而不是只是忍耐。",
+  "隱藏代價":"把代價寫成數字或期限，確認自己真的付得起。",
+  "現況核心":"先處理核心那一件事，其他的排隊等。",
+  "源頭":"先處理源頭，不要只修補表面的症狀。",
+  "近期發展":"為近期變化先留一點時間和預算，不要排太滿。"
 };
 function isKeyPosition(pos, total){
-  return ["現在","現況","阻礙","建議","最終結果","核心訊息","今日指引"].indexOf(pos) >= 0;
+  return ["現在","現況","阻礙","建議","最終結果","核心訊息","今日指引",
+          "關係現況","關係走向","目前處境","現況核心"].indexOf(pos) >= 0;
 }
 function topicAction(item, topic, seed){
   var v = effVal(item);
@@ -1313,17 +1384,23 @@ function simpleReading(card, reversed, posIdx){
   var a = analyzeQuestion();
   var item = {card:card, reversed:reversed};
   var total = state.drawn.filter(Boolean).length || 1;
-  var anchor = (pos && POS_ANCHOR[pos]) ? POS_ANCHOR[pos] : "這張牌的重點是——";
+  var isAnnual = state.spread === "annual";
+  var anchor = isAnnual ? "看"+pos+"，這個月的能量主題是——"
+             : (pos && POS_ANCHOR[pos]) ? POS_ANCHOR[pos] : "這張牌的重點是——";
   var qLine = a.q ? "就你問的「"+a.q+"」，" : "就「"+a.subject+"」來看，";
   var meaning = qLine + anchor + TOPIC_LENS[a.topic] + cardDynamic(item) + "。"
-    + (isKeyPosition(pos,total) ? INTENT_IMPLICATION[a.intent]
+    + (isAnnual ? "這個月先順著這股能量安排重點，不要把所有事都擠在同一個月硬推。"
+       : isKeyPosition(pos,total) ? INTENT_IMPLICATION[a.intent]
        : ((pos && POS_IMPLICATION[pos]) || INTENT_IMPLICATION.general));
   var base = card.advice || topicAction(item, a.topic, (posIdx||0) + card.id);
-  var step = (pos === "現在" || pos === "核心訊息" || pos === "建議" || pos === "今日指引")
+  var step = isAnnual ? "月初回頭看一次這張牌，把這個月最重要的事排進去，其他的往後放。"
+           : (pos === "現在" || pos === "核心訊息" || pos === "建議" || pos === "今日指引"
+              || pos === "關係走向" || pos === "現況核心")
            ? INTENT_STEP[a.intent]
            : ((pos && POS_STEP[pos]) || INTENT_STEP.general);
   var guard = "";
-  if(pos === "現在" || pos === "核心訊息" || pos === "建議" || pos === "今日指引")
+  if(pos === "現在" || pos === "核心訊息" || pos === "建議" || pos === "今日指引"
+     || pos === "關係走向" || pos === "現況核心" || pos === "最終結果")
     guard = a.topic === "財務" ? "金額先設上限，不要借錢投入。"
           : a.topic === "健康" ? "若症狀持續或加重請就醫，牌只能陪你整理生活節奏。" : "";
   return {meaning:meaning, advice:base + step + guard};
@@ -1338,6 +1415,15 @@ var TOPIC_META = {
   "財務":{hint:"財務主題看收入、支出和花錢安排。",placeholder:"例如：我現在的財務安排，最需要調整的是什麼？"},
   "健康":{hint:"健康主題看作息和身心狀態，不做醫療診斷。",placeholder:"例如：最近身心狀態不穩，我該先調整什麼？"}
 };
+/* 年度運勢：從下個月起算未來 12 個月 */
+var ANNUAL_MONTHS = (function(){
+  var now = new Date(), out = [];
+  for(var i=1;i<=12;i++){
+    var d = new Date(now.getFullYear(), now.getMonth()+i, 1);
+    out.push(d.getFullYear()+"年"+(d.getMonth()+1)+"月");
+  }
+  return out;
+})();
 var SPREADS = {
   daily:{name:"每日一抽",count:1,tag:"今日指引",positions:["今日指引"],
     posDesc:["今天宇宙想給你的一句話與能量主題。"],
@@ -1353,7 +1439,34 @@ var SPREADS = {
     posDesc:["你目前所處的核心狀態。","橫在眼前的阻礙或挑戰。","造成現況的過去因素。","即將到來的發展與趨勢。",
              "你意識中追求的目標。","潛意識裡的動力與真實感受。","牌給你的行動建議。","環境與他人帶來的影響。",
              "你內心的希望，以及同時害怕的事。","照目前軌跡走下去的最終結果。"],
-    desc:"<b>凱爾特十字陣</b>：從扇形牌堆依序點 10 張，適合重要決定。點選時上方會標出每張的位置，全部點完小秀排好，你再逐張翻開。"}
+    desc:"<b>凱爾特十字陣</b>：從扇形牌堆依序點 10 張，適合重要決定。點選時上方會標出每張的位置，全部點完小秀排好，你再逐張翻開。"},
+  love:{name:"感情關係陣",count:7,tag:"進階 · 7 張看關係",topic:"感情",
+    positions:["你現在的心意","對方的心意","關係現況","阻礙","助力","建議","關係走向"],
+    posDesc:["你真正在乎與感受的是什麼。","對方目前的態度與感受。","兩人現在實際相處的狀態。",
+             "擋在關係中間的卡點。","可以靠什麼把關係往前推。","牌給你的相處建議。","照現在方式走下去的趨勢。"],
+    advDesc:"看清你與對方的心意、阻礙與關係走向，7 張牌完整解析。",
+    pickHint:"洗牌後 78 張扇形攤開，你依序點 7 張——從你的心意、對方的心意，一路看到關係走向，小秀逐張拉出來排好，再由你翻牌。",
+    desc:"<b>感情關係陣</b>：從扇形牌堆依序點 7 張，看你與對方的心意、關係現況、阻礙與助力，最後看走向。問題寫得越具體（例如「我和他接下來會怎麼發展」），解讀越能套進你們的狀況。"},
+  career:{name:"事業抉擇陣",count:6,tag:"進階 · 6 張做決定",topic:"事業",
+    positions:["目前處境","選項一走向","選項二走向","隱藏代價","建議","最終結果"],
+    posDesc:["你現在的真實位置與條件。","正在考慮的那條路走下去的走向。","維持現況或另一條路的走向。",
+             "容易被忽略的成本。","牌給你的決策建議。","照目前軌跡走下去的落點。"],
+    advDesc:"換工作、創業、升遷——把兩個選項的走向與隱藏代價攤在牌面上看。",
+    pickHint:"洗牌後 78 張扇形攤開，你依序點 6 張——選項一是你正在考慮的那條路，選項二是維持現況或另一條，小秀逐張拉出來排好，再由你翻牌。",
+    desc:"<b>事業抉擇陣</b>：從扇形牌堆依序點 6 張。選項一是你正在考慮的那條路（換、做、接受），選項二是維持現況或另一條路；牌會把兩邊走向與隱藏代價攤開比較。"},
+  annual:{name:"年度運勢陣",count:12,tag:"進階 · 12 張看一年",
+    positions:ANNUAL_MONTHS,
+    posDesc:ANNUAL_MONTHS.map(function(m){ return m+"的能量主題與提醒。"; }),
+    advDesc:"12 張牌看未來一年每個月的能量主題、最順的月份與要留意的月份。",
+    pickHint:"洗牌後 78 張扇形攤開，你依序點 12 張，從"+ANNUAL_MONTHS[0]+"一路排到"+ANNUAL_MONTHS[11]+"，小秀逐張拉出來排好，再由你翻牌。",
+    desc:"<b>年度運勢陣</b>：從扇形牌堆依序點 12 張，從"+ANNUAL_MONTHS[0]+"排到"+ANNUAL_MONTHS[11]+"，每月一張看能量主題。點完小秀排好，你再逐張翻開，最後看整年總結與逐月解讀。"},
+  report:{name:"完整解讀報告",count:9,tag:"進階 · 9 張＋報告下載",
+    positions:["現況核心","源頭","阻礙","助力","潛意識","外在影響","建議","近期發展","最終結果"],
+    posDesc:["整件事的中心點。","局面為什麼變成現在這樣。","真正擋住你的卡點。","可以靠什麼往前推。",
+             "沒說出口的真實感受。","環境與他人帶來的變數。","牌給你的行動建議。","接下來一段時間的變化。","照目前軌跡走下去的落點。"],
+    advDesc:"9 張深度牌陣看清全貌，解讀完成後可下載或複製完整文字報告保存。",
+    pickHint:"洗牌後 78 張扇形攤開，你依序點 9 張，從現況核心一路看到最終結果，小秀逐張拉出來排好，再由你翻牌；翻完可以下載完整報告。",
+    desc:"<b>完整解讀報告</b>：從扇形牌堆依序點 9 張深度看全貌——核心、源頭、阻礙、助力、潛意識、外在影響、建議、近期發展與結果。全部翻開後，總結下方可以<b>下載或複製完整報告</b>保存。"}
 };
 var state = {topic:"綜合", spread:"daily", drawn:[], flipped:{}, phase:"idle", busy:false, snapshot:null,
   deck:[], pickedIdx:{}, pickCount:0, candidate:null, fanLayout:null, autoPicking:false};
@@ -1387,30 +1500,40 @@ function initHero(){
     $("reading").scrollIntoView({behavior: reducedMotion?"auto":"smooth"});
   });
 }
+function setTopic(t){
+  state.topic = t;
+  $("topicHint").textContent = TOPIC_META[t].hint;
+  $("question").placeholder = TOPIC_META[t].placeholder;
+  Array.prototype.forEach.call($("topicRow").children,function(b){
+    b.classList.toggle("on", b.getAttribute("data-topic") === t);
+  });
+}
 function initTopics(){
   $("topicRow").innerHTML = TOPICS.map(function(t){
     return '<button type="button" class="chip'+(t===state.topic?" on":"")+'" data-topic="'+t+'">'+t+'</button>';
   }).join("");
-  var syncTopic = function(){
-    $("topicHint").textContent = TOPIC_META[state.topic].hint;
-    $("question").placeholder = TOPIC_META[state.topic].placeholder;
-  };
-  syncTopic();
+  setTopic(state.topic);
   Array.prototype.forEach.call($("topicRow").children,function(btn){
-    btn.addEventListener("click",function(){
-      state.topic = btn.getAttribute("data-topic");
-      syncTopic();
-      Array.prototype.forEach.call($("topicRow").children,function(b){
-        b.classList.toggle("on", b===btn);
-      });
-    });
+    btn.addEventListener("click",function(){ setTopic(btn.getAttribute("data-topic")); });
   });
 }
 function spreadDots(key){
-  if(key==="daily"||key==="single") return '<span class="dot"></span>';
-  if(key==="three") return '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
-  return '<span class="dot"></span><span class="dot cross"></span><span class="dot"></span>'
-       + '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+  var s = SPREADS[key];
+  if(key==="celtic")
+    return '<span class="dot"></span><span class="dot cross"></span><span class="dot"></span>'
+         + '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+  var cls = s.count > 6 ? "dot mini" : "dot", out = "";
+  for(var i=0;i<s.count;i++) out += '<span class="'+cls+'"></span>';
+  return out;
+}
+function selectSpread(key){
+  if(state.busy || !SPREADS[key]) return;
+  state.spread = key;
+  if(SPREADS[key].topic) setTopic(SPREADS[key].topic);
+  Array.prototype.forEach.call($("spreadGrid").children,function(b){
+    b.classList.toggle("on", b.getAttribute("data-spread") === key);
+  });
+  resetStage();
 }
 function initSpreads(){
   $("spreadGrid").innerHTML = Object.keys(SPREADS).map(function(key){
@@ -1419,14 +1542,7 @@ function initSpreads(){
       +'<span class="dots">'+spreadDots(key)+'</span><b>'+s.name+'</b><span>'+s.tag+'</span></button>';
   }).join("");
   Array.prototype.forEach.call($("spreadGrid").children,function(btn){
-    btn.addEventListener("click",function(){
-      if(state.busy) return;
-      state.spread = btn.getAttribute("data-spread");
-      Array.prototype.forEach.call($("spreadGrid").children,function(b){
-        b.classList.toggle("on", b===btn);
-      });
-      resetStage();
-    });
+    btn.addEventListener("click",function(){ selectSpread(btn.getAttribute("data-spread")); });
   });
 }
 function resetStage(){
@@ -1434,14 +1550,18 @@ function resetStage(){
   $("stage").classList.remove("ritual");
   var s = SPREADS[state.spread];
   $("spreadDesc").innerHTML = s.desc + (state.spread==="daily"
-    ? '<br>今天是 <b>'+todayInfo().label+'</b>，來看看今天的牌。' : "");
+    ? '<br>今天是 <b>'+todayInfo().label+'</b>，來看看今天的牌。' : "")
+    + (s.count >= 6 && state.spread !== "annual"
+      ? '<br><b>位置順序：</b>' + s.positions.map(function(p,i){ return (i+1)+" "+p; }).join(" → ")
+      : "");
   $("stageMsg").innerHTML = "荷官小秀準備好了——在心裡默念你的問題，洗牌後整副牌會<b>扇形攤開</b>，由你親手點選。";
   $("stageBody").innerHTML =
     '<div class="deck-prompt" id="deckPrompt">'
     +'<div class="deck-stack"><div class="back-card b1">'+cardBack()+'</div>'
     +'<div class="back-card b2">'+cardBack()+'</div>'
     +'<div class="back-card b3">'+cardBack()+'</div></div>'
-    +'<p>'+(state.spread==="celtic" ? "洗牌後 78 張扇形攤開，你依序點 10 張，小秀逐張拉出來排好，再由你翻牌。"
+    +'<p>'+(s.pickHint ? s.pickHint
+        : state.spread==="celtic" ? "洗牌後 78 張扇形攤開，你依序點 10 張，小秀逐張拉出來排好，再由你翻牌。"
         : state.spread==="three" ? "洗牌後 78 張扇形攤開，你依序點 3 張——過去、現在、未來，再由你翻牌。"
         : "深呼吸，想著你的問題；洗牌後從扇形牌堆裡，點出屬於你的那一張。")+'</p></div>';
   $("celticLegend").innerHTML = "";
@@ -1510,7 +1630,7 @@ function renderFan(){
   var tray = s.positions.map(function(pos,i){
     return '<div class="tray-slot'+(i===0?" next":"")+'" data-tray="'+i+'">'
       +'<div class="tray-card"><span>'+(i+1)+'</span></div>'
-      +'<div class="tray-label">'+(state.spread==="celtic" ? (i+1)+" · " : "")+pos+'</div></div>';
+      +'<div class="tray-label">'+(s.count>3 ? (i+1)+" · " : "")+pos+'</div></div>';
   }).join("");
   var fan = state.deck.map(function(_,i){
     return '<div class="fan-card-btn" data-fan="'+i+'" aria-hidden="true" style="z-index:'+i+'">'
@@ -1676,7 +1796,8 @@ function autoPick(){
     for(var i=0;i<78;i++) if(!state.pickedIdx.hasOwnProperty(i)) rest.push(i);
     if(!rest.length){ state.autoPicking = false; return; }
     pickFromFan(rest[Math.floor(Math.random()*rest.length)]);
-    if(state.phase === "picking") setTimeout(step, reducedMotion ? 30 : 420);
+    if(state.phase === "picking")
+      setTimeout(step, reducedMotion ? 30 : (SPREADS[state.spread].count > 6 ? 260 : 420));
     else state.autoPicking = false;
   };
   step();
@@ -1691,7 +1812,7 @@ function slotHTML(item, idx){
   var dx = Math.round((idx - (n-1)/2) * -34);
   var rot = (idx % 2 === 0 ? -8 : 8);
   return '<div class="slot dealt" style="animation-delay:'+(idx*0.16)+'s;--dx:'+dx+'px;--rot:'+rot+'deg" data-slot="'+idx+'">'
-    +'<span class="pos-label">'+(state.spread==="celtic" ? (idx+1)+" · " : "")+s.positions[idx]+'</span>'
+    +'<span class="pos-label">'+(s.count>3 ? (idx+1)+" · " : "")+s.positions[idx]+'</span>'
     +'<button type="button" class="flip" data-flip="'+idx+'" aria-label="翻開第 '+(idx+1)+' 張牌（'+s.positions[idx]+'）">'
     +'<span class="flip-inner">'
     +'<span class="face back">'+cardBack()+'</span>'
@@ -1718,11 +1839,15 @@ function renderSpread(){
     $("celticLegend").innerHTML =
       '<p class="celtic-legend">中央橫放的是 <b>2 · 阻礙</b>，壓在 <b>1 · 現況</b> 之上；右側直柱由下而上為 7 建議 → 10 最終結果。</p>';
   } else {
-    var cls = s.count===1 ? "single" : "three";
+    var cls = s.count===1 ? "single" : s.count===3 ? "three" : "many layout-"+s.count;
     html = '<div class="spread-layout '+cls+'">'
       + state.drawn.map(function(item,i){ return slotHTML(item,i); }).join("")
       + '</div>';
-    $("celticLegend").innerHTML = "";
+    $("celticLegend").innerHTML = s.count > 3
+      ? '<p class="celtic-legend">' + (state.spread==="annual"
+          ? "由左至右、由上至下，依月份排列：<b>"+s.positions[0]+"</b> → <b>"+s.positions[11]+"</b>。"
+          : "依編號順序排列，逐張點開翻牌即可。") + '</p>'
+      : "";
   }
   $("stageBody").innerHTML = html;
   $("stageMsg").innerHTML = s.count===1
@@ -1785,8 +1910,9 @@ function flipOne(idx){
   }
 }
 function flipAll(){
+  var gap = state.drawn.length > 6 ? 190 : 340;
   state.drawn.forEach(function(_,i){
-    if(!state.flipped[i]) setTimeout(function(){ flipOne(i); }, reducedMotion?0:i*340);
+    if(!state.flipped[i]) setTimeout(function(){ flipOne(i); }, reducedMotion?0:i*gap);
   });
 }
 
@@ -1808,7 +1934,12 @@ function renderSummary(){
   var revCount = items.filter(function(i){ return i.reversed; }).length;
   var avg = items.reduce(function(sum,i){ return sum + effVal(i); },0) / items.length;
   var keyItem = state.spread === "celtic" ? items[9]
-              : state.spread === "three" ? items[2] : items[0];
+              : state.spread === "three" ? items[2]
+              : state.spread === "love" ? items[6]
+              : state.spread === "career" ? items[5]
+              : state.spread === "report" ? items[8]
+              : state.spread === "annual" ? items[items.length-1]
+              : items[0];
   var keyVal = effVal(keyItem);
   var sorted = items.slice().sort(function(x,y){ return effVal(y)-effVal(x); });
   var best = sorted[0], hard = sorted[sorted.length-1];
@@ -1816,8 +1947,29 @@ function renderSummary(){
 
   /* 先回答你：依問題類型給直接傾向 */
   var level = (keyVal >= 1 && avg >= 0) ? 2 : (keyVal >= -0.4 && avg >= -0.6) ? 1 : 0;
+  if(state.spread === "annual") level = avg >= 0.5 ? 2 : avg >= -0.4 ? 1 : 0;
   var answer;
-  if(a.intent === "choice"){
+  if(state.spread === "annual"){
+    answer = (level === 2 ? "未來這一年<b>整體偏順</b>，是適合往前推、把計畫落實的一年。"
+            : level === 1 ? "未來這一年<b>有起有落、機會與卡點並存</b>，順著每個月的能量安排重點，會比硬推輕鬆很多。"
+            : "未來這一年<b>需要多一點耐心與整理</b>，先穩住基本盤，重要的事挑對月份再推。")
+      + "最順的是 <b>"+sp.positions[items.indexOf(best)]+"</b> 的"+cardRef(best)
+      +"；最需要留意的是 <b>"+sp.positions[items.indexOf(hard)]+"</b> 的"+cardRef(hard)+"，那個月先放慢、提前準備。";
+  } else if(state.spread === "love"){
+    answer = level === 2 ? "這段關係<b>偏向靠近與升溫</b>。就「"+esc(a.subject)+"」來看，兩邊的心意有接上的空間，關鍵是照建議牌的方式把話說開、把陪伴做實。"
+      : level === 1 ? "這段關係<b>有機會，但卡點要先處理</b>。就「"+esc(a.subject)+"」來看，不要只猜對方心意，先解阻礙那一張，再談下一步。"
+      : "這段關係目前<b>偏冷、阻力較大</b>。就「"+esc(a.subject)+"」來看，先照顧好自己的感受，不要用追問或討好換回應。";
+  } else if(state.spread === "career"){
+    var diff = effVal(items[1]) - effVal(items[2]);
+    answer = diff >= 0.8 ? "牌面<b>偏向選項一</b>——你正在考慮的那條路（"+esc(firstKw(items[1]))+"的走向）明顯比維持現況有力。就「"+esc(a.subject)+"」來看，可以往前推，但隱藏代價要先算清楚。"
+      : diff <= -0.8 ? "牌面<b>偏向選項二</b>——維持現況或另一條路（"+esc(firstKw(items[2]))+"的走向）比較穩。就「"+esc(a.subject)+"」來看，選項一不是不能做，而是現在時機與條件還不夠。"
+      : "兩個選項<b>差距不大，牌沒有替你一刀切</b>。就「"+esc(a.subject)+"」來看，勝負在隱藏代價與你真正想要什麼——先把這兩點想清楚，再決定。";
+  } else if(state.spread === "report"){
+    answer = (level === 2 ? "整體局勢<b>偏向順利</b>，照建議牌的做法推進，結果走向是「"+esc(firstKw(keyItem))+"」。"
+            : level === 1 ? "整體局勢<b>有機會，但要先處理卡點</b>；結果走向是「"+esc(firstKw(keyItem))+"」，前提是阻礙那一張先解開。"
+            : "整體局勢<b>需要多一點耐心</b>；結果偏向「"+esc(firstKw(keyItem))+"」，先穩住自己、不要硬衝。")
+      + "就「"+esc(a.subject)+"」來看，完整脈絡在下面逐張拆給你，總結下方也可以下載整份報告保存。";
+  } else if(a.intent === "choice"){
     answer = level === 2 ? "這組牌<b>偏向可以做</b>。就「"+esc(a.subject)+"」來看，條件大致站在你這邊，重點是照建議牌的方式推進，不要用蠻力。"
       : level === 1 ? "<b>可以做，但先處理一個條件</b>。就「"+esc(a.subject)+"」來看，牌沒有叫你放棄，而是提醒你先把卡點解開再全押。"
       : "<b>先緩一緩，不要急著做</b>。就「"+esc(a.subject)+"」來看，現在硬推的代價偏高，先把局面整理好再決定。";
@@ -1847,7 +1999,42 @@ function renderSummary(){
 
   /* 為什麼這樣說：把牌串成你的故事 */
   var story;
-  if(state.spread === "three"){
+  if(state.spread === "love"){
+    story = "你現在的心意是"+cardRef(items[0])+"——"+cardDynamic(items[0])
+      +"；對方的心意是"+cardRef(items[1])+"——"+cardDynamic(items[1])
+      +"。兩個人現在的狀態落在"+cardRef(items[2])+"："+cardDynamic(items[2])
+      +"。真正卡住的是"+cardRef(items[3])+"——"+cardDynamic(items[3])
+      +"；但你們也有助力"+cardRef(items[4])+"："+cardDynamic(items[4])
+      +"。照建議牌"+cardRef(items[5])+"去相處，關係走向偏向"+cardRef(items[6])
+      +"——"+cardDynamic(items[6])+"。";
+  } else if(state.spread === "career"){
+    story = "你目前站在"+cardRef(items[0])+"的位置——"+cardDynamic(items[0])
+      +"。選項一（你正在考慮的那條路）走向"+cardRef(items[1])+"："+cardDynamic(items[1])
+      +"；選項二（維持現況或另一條路）走向"+cardRef(items[2])+"："+cardDynamic(items[2])
+      +"。容易被忽略的隱藏代價是"+cardRef(items[3])+"——"+cardDynamic(items[3])
+      +"。牌給的做法是"+cardRef(items[4])+"，照著做，結果偏向"+cardRef(items[5])
+      +"——"+cardDynamic(items[5])+"。";
+  } else if(state.spread === "annual"){
+    var firstHalf = items.slice(0,6).reduce(function(s,i){ return s+effVal(i); },0)/6;
+    var secondHalf = items.slice(6).reduce(function(s,i){ return s+effVal(i); },0)/6;
+    story = "把一年分成兩半看：前半年（"+sp.positions[0]+"到"+sp.positions[5]+"）"
+      + (firstHalf >= secondHalf ? "能量比較強，適合把重要的事往前排" : "比較需要打底與整理，不要急著衝刺")
+      +"；後半年（"+sp.positions[6]+"到"+sp.positions[11]+"）"
+      + (secondHalf > firstHalf ? "逐漸升溫，是收成與推進的好時段" : "相對需要守成，挑對月份再出手")
+      +"。全年的助力高點在 <b>"+sp.positions[items.indexOf(best)]+"</b> 的"+cardRef(best)
+      +"——"+cardDynamic(best)
+      +"；低點在 <b>"+sp.positions[items.indexOf(hard)]+"</b> 的"+cardRef(hard)
+      +"——"+cardDynamic(hard)+"，那個月把行程與支出先留緩衝。";
+  } else if(state.spread === "report"){
+    story = "核心是"+cardRef(items[0])+"——"+cardDynamic(items[0])
+      +"；源頭在"+cardRef(items[1])+"："+cardDynamic(items[1])
+      +"。擋住你的是"+cardRef(items[2])+"——"+cardDynamic(items[2])
+      +"，但助力"+cardRef(items[3])+"站在你這邊："+cardDynamic(items[3])
+      +"。你沒說出口的感受在"+cardRef(items[4])+"："+cardDynamic(items[4])
+      +"；外在環境帶來的是"+cardRef(items[5])+"——"+cardDynamic(items[5])
+      +"。照建議牌"+cardRef(items[6])+"去做，近期先看到"+cardRef(items[7])
+      +"的變化，最終偏向"+cardRef(items[8])+"——"+cardDynamic(items[8])+"。";
+  } else if(state.spread === "three"){
     story = "過去的"+cardRef(items[0])+"說的是源頭——"+cardDynamic(items[0])
       +"。到了現在，"+cardRef(items[1])+"顯示你眼前的狀態是："+cardDynamic(items[1])
       +"。照這樣走下去，未來的"+cardRef(items[2])+"指向："+cardDynamic(items[2])+"。";
@@ -1862,7 +2049,7 @@ function renderSummary(){
       +"。"+INTENT_IMPLICATION[a.intent];
   }
   if(items.length > 1){
-    if(best !== hard)
+    if(best !== hard && ["love","career","annual","report"].indexOf(state.spread) < 0)
       story += "你的助力是「"+bestPos+"」的"+cardRef(best)+"，可以多用這一點；最需要留意的是「"
         +hardPos+"」的"+cardRef(hard)+"，先處理這裡。";
     if(revCount >= Math.ceil(items.length/2))
@@ -1871,17 +2058,43 @@ function renderSummary(){
       story += "這次沒有逆位，事情推動起來相對順。";
   }
 
-  /* 下一步：有順序的行動 */
+  /* 下一步：3 條有順序的行動 */
   var actions = [];
-  if(state.spread === "celtic")
+  if(state.spread === "love"){
+    actions.push("<b>先做建議牌說的事</b>（"+esc(items[5].card.name)+"）："+esc(adviceOf(items[5])));
+    actions.push("<b>處理關係的卡點</b>（"+esc(items[3].card.name)+"）："+esc(adviceOf(items[3])));
+    actions.push("<b>用好你們的助力</b>（"+esc(items[4].card.name)+"）："+esc(adviceOf(items[4]))
+      +"找一次平靜的時機把話說清楚，用對方的實際回應驗證，不要用猜的。");
+  } else if(state.spread === "career"){
+    actions.push("<b>先做建議牌說的事</b>（"+esc(items[4].card.name)+"）："+esc(adviceOf(items[4])));
+    actions.push("<b>把隱藏代價算清楚</b>（"+esc(items[3].card.name)+"）："+esc(adviceOf(items[3])));
+    actions.push("<b>驗證點：</b>先做可逆的小測試——先談條件、先試一週、先確認資源——用結果決定要不要全押，不要一次定生死。");
+  } else if(state.spread === "annual"){
+    actions.push("<b>把重要的事排進最順的月份</b>（"+sp.positions[items.indexOf(best)]+" · "+esc(best.card.name)+"）："+esc(adviceOf(best)));
+    actions.push("<b>最需要留意的月份提前準備</b>（"+sp.positions[items.indexOf(hard)]+" · "+esc(hard.card.name)+"）："+esc(adviceOf(hard))
+      +"那個月行程與支出先留緩衝。");
+    actions.push("<b>每月檢視一次：</b>月初回頭看該月的牌與解讀，把當月最重要的事排進去，其他的往後放，不要整年硬推。");
+  } else if(state.spread === "report"){
     actions.push("<b>先做建議牌說的事</b>（"+esc(items[6].card.name)+"）："+esc(adviceOf(items[6])));
-  if(hard !== best || items.length === 1)
-    actions.push("<b>"+(items.length===1?"先照這張牌做":(effVal(hard)<0?"處理卡點":"留意最弱的一環"))+"</b>（"+esc(hard.card.name)+"）："+esc(adviceOf(hard)));
-  if(best !== hard && !(state.spread === "celtic" && best === items[6]))
-    actions.push("<b>用好你的助力</b>（"+esc(best.card.name)+"）："+esc(adviceOf(best)));
-  actions.push("<b>驗證點：</b>"+esc(INTENT_STEP[a.intent]));
-  if(topic === "財務") actions.push("<b>財務提醒：</b>金額先設上限，不借錢投入；重大決定睡一晚再下。");
-  if(topic === "健康") actions.push("<b>健康提醒：</b>先固定睡眠與三餐一週；症狀持續或加重請就醫，不要只靠占卜。");
+    actions.push("<b>處理卡點</b>（"+esc(items[2].card.name)+"）："+esc(adviceOf(items[2])));
+    actions.push("<b>用好你的助力</b>（"+esc(items[3].card.name)+"）："+esc(adviceOf(items[3]))
+      +esc(INTENT_STEP[a.intent]));
+  } else {
+    if(state.spread === "celtic")
+      actions.push("<b>先做建議牌說的事</b>（"+esc(items[6].card.name)+"）："+esc(adviceOf(items[6])));
+    if(hard !== best || items.length === 1)
+      actions.push("<b>"+(items.length===1?"先照這張牌做":(effVal(hard)<0?"處理卡點":"留意最弱的一環"))+"</b>（"+esc(hard.card.name)+"）："+esc(adviceOf(hard)));
+    if(best !== hard && !(state.spread === "celtic" && best === items[6]))
+      actions.push("<b>用好你的助力</b>（"+esc(best.card.name)+"）："+esc(adviceOf(best)));
+    if(actions.length < 3) actions.push("<b>驗證點：</b>"+esc(INTENT_STEP[a.intent]));
+    if(actions.length < 3)
+      actions.push("<b>記錄回應：</b>把今天做的那一小步與事情的回應寫下來，一週後回頭看，方向對不對就很清楚了。");
+    actions = actions.slice(0,3);
+  }
+  var safetyNote = topic === "財務" ? "財務提醒：金額先設上限，不借錢投入；重大決定睡一晚再下。"
+                 : topic === "健康" ? "健康提醒：先固定睡眠與三餐一週；症狀持續或加重請就醫，不要只靠占卜。"
+                 : "";
+  state.lastSummary = {answer:answer, story:story, actions:actions, safetyNote:safetyNote};
 
   var closing = level === 2 ? "牌已經指出方向了，勇敢走過去。祝你好運 — 占卜師小秀"
               : level === 1 ? "先看清、再行動，慢慢來，你走的每一步都算數。祝你好運 — 占卜師小秀"
@@ -1893,13 +2106,94 @@ function renderSummary(){
     +'<div><h3>小秀依你的問題解讀</h3>'
     +'<p class="q-line">'+esc(snapTopic())+"主題"
     +(q ? " · 「"+esc(q)+"」" : " · 就「"+esc(a.subject)+"」來看")+'</p></div></div>'
-    + summarySec("先回答你", '<p class="situation">'+answer+"</p>")
-    + summarySec("為什麼這樣說", "<p>"+story+"</p>")
-    +'<div class="advice"><b>下一步這樣做</b><ul>'
+    + summarySec("局勢總結 · 先回答你", '<p class="situation">'+answer+"</p>")
+    + summarySec("關鍵提醒 · 為什麼這樣說", "<p>"+story+"</p>")
+    +'<div class="advice"><b>下一步這樣做（3 條行動）</b><ul>'
     + actions.map(function(li){ return "<li>"+li+"</li>"; }).join("")
-    +'</ul></div>'
+    +'</ul>'
+    + (safetyNote ? '<p class="safety-note">'+esc(safetyNote)+'</p>' : "")
+    +'</div>'
+    + (state.spread === "report"
+      ? '<div class="report-actions">'
+        +'<button type="button" class="btn-report-dl" id="reportDlBtn">下載完整報告</button>'
+        +'<button type="button" class="btn-report-copy" id="reportCopyBtn">複製報告文字</button>'
+        +'</div>'
+      : "")
     +'<p class="closing-line"><b>小秀結語：</b>'+closing+'</p>'
     +'</div>';
+  state.lastSummary.closing = closing;
+  if(state.spread === "report"){
+    $("reportDlBtn").addEventListener("click", downloadReport);
+    $("reportCopyBtn").addEventListener("click", copyReport);
+  }
+}
+/* ================= 完整解讀報告（下載／複製） ================= */
+function stripTags(html){
+  var d = document.createElement("div"); d.innerHTML = html;
+  return (d.textContent || "").trim();
+}
+function buildReportText(){
+  var sp = SPREADS[state.spread], a = analyzeQuestion();
+  var sum = state.lastSummary || {answer:"",story:"",actions:[],closing:""};
+  var lines = [];
+  lines.push("小秀塔羅｜完整解讀報告");
+  lines.push("日期：" + todayInfo().label);
+  lines.push("主題：" + snapTopic() + "　牌陣：" + sp.name + "（" + sp.count + " 張）");
+  lines.push("你的問題：" + (a.q || "（未填寫，就「" + a.subject + "」來看）"));
+  lines.push("");
+  lines.push("【局勢總結】");
+  lines.push(stripTags(sum.answer));
+  lines.push("");
+  lines.push("【關鍵提醒】");
+  lines.push(stripTags(sum.story));
+  lines.push("");
+  lines.push("【3 條行動】");
+  sum.actions.forEach(function(li,i){ lines.push((i+1) + ". " + stripTags(li)); });
+  if(sum.safetyNote) lines.push(sum.safetyNote);
+  lines.push("");
+  lines.push("【逐張解讀】");
+  state.drawn.forEach(function(item,i){
+    var r = simpleReading(item.card, item.reversed, i);
+    lines.push("");
+    lines.push((i+1) + " · " + sp.positions[i] + " — " + item.card.name
+      + (item.reversed ? "（逆位）" : "（正位）"));
+    lines.push("代表意義：" + r.meaning);
+    lines.push("占卜師建議：" + r.advice);
+  });
+  lines.push("");
+  lines.push("【小秀結語】" + (sum.closing || "祝你好運 — 占卜師小秀"));
+  lines.push("");
+  lines.push("※ 本報告為心靈探索與娛樂參考，不構成醫療、財務、法律或心理諮商建議。");
+  return lines.join("\n");
+}
+function downloadReport(){
+  var blob = new Blob(["\ufeff" + buildReportText()], {type:"text/plain;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement("a");
+  link.href = url;
+  link.download = "小秀塔羅完整解讀報告.txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  toast("完整報告下載好了，記得保存 ✦");
+}
+function copyReport(){
+  var text = buildReportText();
+  var done = function(){ toast("報告文字複製好了，可以貼到任何地方保存 ✦"); };
+  var fallback = function(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ toast("複製失敗，請改用下載完整報告"); }
+    ta.remove();
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
 }
 function renderReadingList(){
   var sp = SPREADS[state.spread], topic = snapTopic(), q = snapQuestion();
@@ -1914,10 +2208,10 @@ function renderReadingList(){
       return '<article class="reading-item">'
         +'<button type="button" class="thumb-btn" data-reading="'+i+'" aria-label="查看'+esc(item.card.name)+'套到你的問題的解讀">'
         +'<span class="thumb'+(item.reversed?" rev":"")+'" style="display:block">'+cardArt(item.card)+'</span></button>'
-        +'<div><h4>'+(state.spread==="celtic"?(i+1)+" · ":"")+sp.positions[i]+" — "+esc(item.card.name)
+        +'<div><h4>'+(sp.count>3?(i+1)+" · ":"")+sp.positions[i]+" — "+esc(item.card.name)
         +'<span class="tag '+(item.reversed?"rev":"up")+'">'+(item.reversed?"逆位":"正位")+'</span></h4>'
-        +'<div class="simple-block"><b>套到你的問題</b><p>'+esc(r.meaning)+'</p></div>'
-        +'<div class="simple-block advice-block"><b>小秀建議你這樣做</b><p>'+esc(r.advice)+'</p></div>'
+        +'<div class="simple-block"><b>代表意義（套到你的問題）</b><p>'+esc(r.meaning)+'</p></div>'
+        +'<div class="simple-block advice-block"><b>占卜師建議</b><p>'+esc(r.advice)+'</p></div>'
         +'</div></article>';
     }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-reading]"),function(el){
@@ -1946,8 +2240,8 @@ function openCardModal(card, reversed, posIdx){
       +'<div class="orient-toggle" role="group" aria-label="切換正逆位說明">'
       +'<button type="button" data-orient="up" class="'+(!currentRev?"on":"")+'">正位</button>'
       +'<button type="button" data-orient="rev" class="'+(currentRev?"on":"")+'">逆位</button></div>'
-      +'<div class="simple-block"><b>套到你的問題</b><p>'+esc(r.meaning)+'</p></div>'
-      +'<div class="simple-block advice-block"><b>小秀建議你這樣做</b><p>'+esc(r.advice)+'</p></div>'
+      +'<div class="simple-block"><b>代表意義（套到你的問題）</b><p>'+esc(r.meaning)+'</p></div>'
+      +'<div class="simple-block advice-block"><b>占卜師建議</b><p>'+esc(r.advice)+'</p></div>'
       +'</div></div>';
   }
   $("modalRoot").innerHTML =
@@ -1974,26 +2268,27 @@ function openCardModal(card, reversed, posIdx){
   $("modalClose").focus();
 }
 
-/* ================= 進階解讀（預留付費位置） ================= */
+/* ================= 進階牌陣（全部免費開放） ================= */
 function initPremium(){
-  var items = [
-    ["感情關係陣","看清你與對方的心意、阻礙與關係走向，7 張牌完整解析。"],
-    ["事業抉擇陣","換工作、創業、升遷——把選項的利弊攤在牌面上看。"],
-    ["年度運勢陣","12 張牌看未來一年每個月的能量主題與提醒。"],
-    ["完整解讀報告","專屬文字報告下載保存，含牌面圖與逐張解讀。"]
-  ];
-  var lockSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
-    +'<rect x="5" y="10" width="14" height="10" rx="2.5" fill="#8a6d00"/>'
-    +'<path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#8a6d00" stroke-width="2.4"/>'
-    +'<circle cx="12" cy="15" r="2" fill="#fff7e0"/></svg>';
-  $("premiumGrid").innerHTML = items.map(function(it){
-    return '<button type="button" class="premium-card" data-premium="'+esc(it[0])+'">'
-      +'<span class="lock">'+lockSvg+'</span><b>'+esc(it[0])+'</b><p>'+esc(it[1])+'</p>'
-      +'<span class="soon">進階解讀即將推出</span></button>';
+  var keys = ["love","career","annual","report"];
+  $("premiumGrid").innerHTML = keys.map(function(key){
+    var s = SPREADS[key];
+    var posLine = key === "annual"
+      ? s.positions[0] + " → " + s.positions[11] + "，每月一張"
+      : s.positions.join(" · ");
+    return '<button type="button" class="premium-card" data-advanced="'+key+'" '
+      +'aria-label="開始'+esc(s.name)+'，免費，'+s.count+'張牌">'
+      +'<span class="adv-badge">'+s.count+' 張</span><b>'+esc(s.name)+'</b>'
+      +'<p>'+esc(s.advDesc)+'</p>'
+      +'<span class="adv-pos">'+esc(posLine)+'</span>'
+      +'<span class="adv-cta">免費開始占卜</span></button>';
   }).join("");
-  Array.prototype.forEach.call(document.querySelectorAll("[data-premium]"),function(el){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-advanced]"),function(el){
     el.addEventListener("click",function(){
-      toast("「"+el.getAttribute("data-premium")+"」進階解讀即將推出，敬請期待 ✦");
+      if(state.busy) return;
+      selectSpread(el.getAttribute("data-advanced"));
+      $("reading").scrollIntoView({behavior: reducedMotion ? "auto" : "smooth"});
+      toast("已選好「"+SPREADS[state.spread].name+"」，寫下問題後按洗牌・扇形開牌 ✦");
     });
   });
 }
